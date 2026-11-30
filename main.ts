@@ -1,12 +1,10 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// FERNHOLLOW — a top-down canvas survival game, written for the make.fun best-game-01 bounty.
+// You gather by day, build before dusk, and hold out through the night against the Gloomfangs.
+// The game lives in game/: plain static files (game/index.html and its ES modules) that a desktop
+// browser opens offline — no library, no network request. This entrypoint copies game/ and
+// screenshots/ from beside this file into the output directory, then asks the vendored make.fun
+// library (vendor/makefun-game.ts) to write dossier.json there, the summary the judge reads.
+// screenshots/ holds four PNGs; the first by name is the cover.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +19,13 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Fail fast: without its entry page the game cannot be judged, so check for it before copying
+// anything — a missing index.html means the build itself is broken, not a dossier problem.
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  console.error('main.ts: game/index.html is missing — the game cannot be handed in without its entry page');
+  process.exit(1);
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
