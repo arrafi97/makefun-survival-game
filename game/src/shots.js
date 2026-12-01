@@ -54,7 +54,7 @@ export function stageShot(name, game) {
     player.hasSpear = true;
     player.health = 96; player.hunger = 82; player.warmth = 100;
     game.stats = { wolves: 1, boars: 0, gathered: 23, crafted: 4, built: 3, deaths: 0 };
-    const wolf = createWolf(player.x + 280, player.y - 100, 2);
+    const wolf = createWolf(player.x + 300, player.y + 30, 2);
     wolf.state = 'stalk';
     game.enemies.push(wolf);
     const boar = createBoar(player.x - 300, player.y + 150);

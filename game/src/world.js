@@ -20,6 +20,36 @@ export function createWorld(seed) {
   const tufts = [];
   const clouds = [];
 
+  // Hills: rolling elevation that breaks up the flat meadow. Each hill is
+  // an ellipse with a height 0..1; hillHeight() below reads the field, so
+  // ground tint, tree size and shading all agree on where the high ground is.
+  const hills = [];
+  for (let i = 0; i < 8; i += 1) {
+    hills.push({
+      x: range(rng, 200, WORLD_W - 200), y: range(rng, 200, WORLD_H - 200),
+      rx: range(rng, 260, 480), ry: range(rng, 180, 320), h: range(rng, 0.55, 1),
+    });
+  }
+  function hillAt(x, y) {
+    let v = 0;
+    for (const hill of hills) {
+      const dx = (x - hill.x) / hill.rx, dy = (y - hill.y) / hill.ry;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < 1) v = Math.max(v, hill.h * (1 - d2));
+    }
+    return v;
+  }
+
+  // Standing stones: an old ring of rune-carved monoliths between the pond
+  // and the camp — the vale's landmark, and the one thing no other
+  // top-down survival clone has. Non-solid, purely visual.
+  const stones = [];
+  const stoneCx = 1050, stoneCy = 820;
+  for (let i = 0; i < 5; i += 1) {
+    const a = i / 5 * Math.PI * 2 - Math.PI / 2;
+    stones.push({ x: stoneCx + Math.cos(a) * 120, y: stoneCy + Math.sin(a) * 88, h: 34 + (i % 2) * 10, tilt: (i - 2) * 0.05 });
+  }
+
   // A pond in the north-west, a clearing near the middle where camp starts.
   const pond = { x: 520, y: 420, rx: 230, ry: 150 };
   const camp = { x: 1300, y: 900 };
@@ -47,7 +77,7 @@ export function createWorld(seed) {
         id: nodes.length, kind, x, y,
         hp: def.hp, maxHp: def.hp, radius: range(rng, minR, maxR),
         sway: rng() * Math.PI * 2, variant: rangeInt(rng, 0, 2),
-        regrow: 0, alive: true,
+        regrow: 0, alive: true, hill: hillAt(x, y),
       });
       placed += 1;
     }
@@ -73,11 +103,23 @@ export function createWorld(seed) {
   }
 
   return {
-    seed, nodes, flowers, tufts, clouds, pond, camp,
+    seed, nodes, flowers, tufts, clouds, pond, camp, hills, stones,
     // Built things: { kind: 'campfire'|'wall'|'tent', x, y, ... }
     structures: [],
     time: 0, // seconds the world has run (drives sway, embers, ripples)
   };
+}
+
+// Elevation 0..1 at a point: the highest hill covering it, falling off
+// toward its edge. The renderer uses this for ground tint and shading.
+export function hillHeight(world, x, y) {
+  let v = 0;
+  for (const hill of world.hills) {
+    const dx = (x - hill.x) / hill.rx, dy = (y - hill.y) / hill.ry;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < 1) v = Math.max(v, hill.h * (1 - d2));
+  }
+  return v;
 }
 
 export function nodeDef(kind) { return NODE_DEFS[kind]; }

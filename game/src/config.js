@@ -31,7 +31,7 @@ export const PLAYER_RADIUS = 16;
 export const RECIPES = [
   { id: 'campfire', name: 'Campfire', cost: { wood: 5, stone: 3 }, key: 'Fire', desc: 'Wolves keep away' },
   { id: 'torch', name: 'Torch', cost: { wood: 2, fiber: 1 }, key: 'Fire', desc: 'Carried light' },
-  { id: 'spear', name: 'Spear', cost: { wood: 3, stone: 2 }, key: 'Weapon', desc: '26 damage, long reach' },
+  { id: 'spear', name: 'Spear', cost: { wood: 3, stone: 2 }, key: 'Weapon', desc: 'Long reach' },
   { id: 'wall', name: 'Log Wall', cost: { wood: 4 }, key: 'Build', desc: 'Blocks wolves' },
   { id: 'tent', name: 'Tent', cost: { wood: 8, fiber: 4 }, key: 'Build', desc: 'Sleep till dawn' },
   { id: 'bandage', name: 'Bandage', cost: { fiber: 2, herb: 1 }, key: 'Heal', desc: '+30 health' },

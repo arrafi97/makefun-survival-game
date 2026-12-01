@@ -8,6 +8,8 @@ Entry for the make.fun bounty [Make the best survival game](https://make.fun/bou
 
 You are Wren, a wanderer stranded in Fernhollow Vale. Survive **5 days and nights**: gather wood, stone, fibre, berries and herbs by day; craft a campfire, a spear, log walls, a tent and a warm cloak; eat when hungry and stay warm by the fire. When dusk falls the **Gloomfangs** hunt — wolves fear firelight, but from day 3 hunger beats fear. Thorn boars charge by day and drop meat worth roasting. Rain comes and goes; a tent lets you sleep the night away, if no wolf is near.
 
+**v2 (1 Dec 2026):** the vale now has rolling hills with shaded elevation, taller trees on high ground, a ring of rune-carved standing stones between the pond and camp, glowcap mushrooms and fireflies after dark, a larger Wren (with a name tag) and bigger Gloomfangs, larger HUD type and a live minimap of the vale. The loop, recipes and controls are unchanged.
+
 ## Play
 
 Serve `game/` and open it in a desktop browser:
